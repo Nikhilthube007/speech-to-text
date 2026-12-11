@@ -1,55 +1,22 @@
-# Speech-to-Text Transcription Script
+# Speech-to-Text
 
-This is a Python script that transcribes audio files to text using Google's speech recognition API. The script can handle audio files in WAV, MP3, M4A, OGG, or FLAC format.
+Turn a WAV, MP3, M4A, OGG, or FLAC recording into a UTF-8 text file. The script sends the audio to Google's speech recognition service only after you confirm. It does not replace the input, existing WAV files, or existing transcripts. Don't send sensitive recordings unless you're allowed to share them with Google.
 
-## Dependencies
+## How to use it
 
-The following libraries are required to run this script:
+1. Use Python 3.12 and run `python -m pip install -r requirements.txt` in this folder.
+2. For MP3, M4A, OGG, or FLAC, install FFmpeg and make sure `ffmpeg -version` and `ffprobe -version` work in your terminal. Ordinary PCM WAV files skip this conversion.
+3. Run `python speech_to_text.py` and follow the prompts. Choose a new filename, such as `transcript.txt`. Use the language code that matches the recording, such as `en-IN` or `hi-IN`.
+4. Confirm that the audio can be sent to Google. A successful run prints the location of your new text file.
 
-- SpeechRecognition
-- Pydub
+To run it without prompts:
 
-You can install these libraries using pip:
-
-```pip
-pip install SpeechRecognition pydub
+```sh
+python speech_to_text.py "recording.mp3" "transcript.txt" --language en-IN --allow-upload
 ```
 
-## Usage
+You need internet access for recognition. For non-WAV inputs, the converted WAV is temporary and removed even if recognition fails. Google does the transcription; the script does not run a local speech model.
 
-To use the script, simply run `speech_to_text.py` and follow the prompts:
+## Tests
 
-```python
-python speech_to_text.py
-```
-
-The script will ask you to enter the path to the input audio file, the path to the output file, and the language code for the audio file.
-
-## How It Works
-
-The script first converts the input audio file to WAV format if necessary using the Pydub library. It then transcribes the audio data to text using the SpeechRecognition library and the Google speech recognition API. Finally, it writes the transcribed text to the output file.
-
-## Why Use This Script?
-
-This script can be useful for anyone who needs to transcribe audio files to text, such as researchers, journalists, and content creators. It provides a simple and efficient way to transcribe audio data, with support for multiple audio formats and languages.
-
-## Supported Languages
-
-Language | Code 
----------|------
-English (US) | en-US 
-English (UK) | en-GB 
-French | fr-FR 
-German | de-DE 
-Spanish | es-ES 
-Italian | it-IT 
-Japanese | ja-JP 
-Korean | ko-KR 
-Mandarin Chinese | zh-CN 
-Russian | ru-RU 
-
-Note that this is not an exhaustive list of supported languages. For a full list of supported languages and their corresponding codes, see the [SpeechRecognition documentation](https://cloud.google.com/speech-to-text/docs/speech-to-text-supported-languages).
-
-## License
-
-This project is licensed under the [MIT License](https://opensource.org/licenses/MIT).
+Run `python -m unittest -v`. Tests use generated audio and a simulated Google response. No recordings are uploaded.
